@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiết lập Mật khẩu Quản trị - PureWeb</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div class="setup-container">
+    <div class="setup-card">
+      <div class="brand-header">
+        <div class="brand-icon">🛡️</div>
+        <h1>PureWeb Adult Blocker</h1>
+        <p class="subtitle">Thiết Lập Mật Khẩu Quản Trị Ban Đầu</p>
+      </div>
+
+      <div id="setupFormSection">
+        <p class="welcome-text">
+          Chào mừng bạn đến với hệ thống lọc nội dung &amp; bảo vệ tâm trí <strong>PureWeb</strong>.
+          Để đảm bảo an toàn tuyệt đối và ngăn chặn việc gỡ bỏ trong lúc mất kiểm soát, vui lòng tạo mật khẩu quản trị của bạn:
+        </p>
+
+        <form id="setupForm" novalidate>
+          <div class="form-group">
+            <label for="password">Mật khẩu quản trị mới <span class="required">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" id="password" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)..." autocomplete="new-password" required>
+              <button type="button" class="toggle-pass-btn" id="togglePass1" aria-label="Hiện/Ẩn mật khẩu">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Xác nhận lại mật khẩu <span class="required">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu chính xác..." autocomplete="new-password" required>
+              <button type="button" class="toggle-pass-btn" id="togglePass2" aria-label="Hiện/Ẩn mật khẩu">👁️</button>
+            </div>
+          </div>
+
+          <div class="validation-box">
+            <div class="val-item" id="valLen">❌ Tối thiểu 6 ký tự</div>
+            <div class="val-item" id="valMatch">❌ Hai mật khẩu trùng khớp nhau</div>
+          </div>
+
+          <div class="notice-box">
+            <div class="notice-icon">⚠️</div>
+            <div class="notice-content">
+              <strong>Lưu ý quan trọng:</strong> Mật khẩu được mã hóa SHA-256 an toàn ngay trên máy bạn. Hãy ghi nhớ hoặc cất giữ cẩn thận! Nếu quên mật khẩu, cách duy nhất để đặt lại là hoàn thành <strong>Khóa Tĩnh Tâm</strong> (Đọc kinh Chú Lăng Nghiêm &amp; Kinh Địa Tạng 4 tiếng).
+            </div>
+          </div>
+
+          <div class="msg" id="setupMsg"></div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            🔒 Kích Hoạt Mật Khẩu &amp; Bắt Đầu Bảo Vệ
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="successSection" class="hidden">
+        <div class="success-icon">✨</div>
+        <h2>Thiết Lập Thành Công!</h2>
+        <p class="success-desc">
+          Mật khẩu quản trị của bạn đã được thiết lập và kích hoạt an toàn.<br>
+          Hệ thống bảo vệ PureWeb, bộ lọc 30,000+ domain độc hại và chế độ tìm kiếm an toàn (SafeSearch) đã sẵn sàng hoạt động.
+        </p>
+        <button type="button" class="btn btn-success" id="finishBtn">
+          🚀 Bắt Đầu Sử Dụng
+        </button>
+      </div>
+
+      <div class="card-footer">
+        <span>PureWeb v1.1.0 &bull; Mindful Digital Well-being</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>

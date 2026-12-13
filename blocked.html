@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảo vệ PureWeb - Truy cập bị chặn</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="container">
+    <div class="shield-icon" id="shieldIcon" aria-hidden="true">🛡️</div>
+    <h1 id="blockedTitle">Truy cập bị chặn</h1>
+    <p class="message" id="blockedMessage">Trang web này đã bị chặn bởi hệ thống bảo vệ PureWeb Adult Blocker.</p>
+    <p class="sub-message" id="blockedSubMessage">Nếu bạn cho rằng đây là sự nhầm lẫn, vui lòng liên hệ quản trị viên.</p>
+
+    <!-- Block Stats & Streak Banner -->
+    <div class="stats-pill hidden" id="blockStatsBanner"></div>
+
+    <!-- Standard Blocked Action Buttons -->
+    <div class="actions" id="defaultActions">
+      <button class="btn btn-primary" id="backBtn" type="button">← Quay lại trang an toàn</button>
+      <button class="btn btn-secondary" id="homeBtn" type="button">🏠 Về trang chủ</button>
+      <button class="btn" id="meditationBtn" type="button" style="background: rgba(212, 175, 55, 0.2); border: 1px solid rgba(212, 175, 55, 0.4); color: #f3e5ab;">🌸 Phòng Tĩnh Tâm Mở Khóa</button>
+    </div>
+
+    <!-- Quick Admin Extension Manager Gate -->
+    <div class="gate-container hidden" id="extManagerGate">
+      <div class="gate-card">
+        <label for="gatePassword" class="gate-label">Nhập mật khẩu quản trị để vào ngay:</label>
+        <div class="gate-input-wrapper">
+          <input type="password" id="gatePassword" placeholder="Nhập mật khẩu quản trị..." autocomplete="current-password">
+          <button type="button" class="gate-toggle-btn" id="gateTogglePass" aria-label="Hiện/Ẩn mật khẩu">👁️</button>
+        </div>
+
+        <button class="btn btn-primary" id="gateUnlockBtn" type="button">
+          🔓 Mở Khóa &amp; Vào Quản Lý Tiện Ích
+        </button>
+
+        <div class="gate-msg" id="gateMsg"></div>
+
+        <div class="gate-attempts" id="gateAttemptsNotice">
+          ⚠️ Bạn có tối đa <strong>3 lần thử</strong> (trong vòng 10 phút). Nếu nhập sai quá 3 lần, hệ thống sẽ tự động khóa và bắt buộc vào Phòng Tĩnh Tâm đọc kinh 4 tiếng.
+        </div>
+
+        <div class="gate-divider">
+          <span>HOẶC</span>
+        </div>
+
+        <button class="btn btn-meditation" id="gateMeditationBtn" type="button">
+          🌸 Quên Mật Khẩu? Vào Phòng Tĩnh Tâm (Đọc kinh 4 tiếng)
+        </button>
+        <button class="btn btn-outline" id="gateHomeBtn" type="button" style="margin-top: 8px;">
+          🏠 Hủy &amp; Về Trang Chủ
+        </button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>PureWeb Adult Blocker &bull; Phiên bản 1.1.0</p>
+    </div>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>

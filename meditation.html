@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khóa Tĩnh Tâm: Đọc Chú Lăng Nghiêm &amp; Kinh Địa Tạng (2 Tiếng Mỗi Chặng)</title>
+  <link rel="stylesheet" href="meditation.css">
+</head>
+<body class="zen-reader-mode">
+
+  <!-- Top Zen Toolbar -->
+  <header class="zen-toolbar">
+    <div class="toolbar-left">
+      <span class="zen-lotus" id="lotusIcon">🪷</span>
+      <div class="stage-info-group">
+        <div class="toolbar-stage-badge" id="currentStageBadge">Chặng 1/2: Chú Lăng Nghiêm</div>
+        <div class="toolbar-title" id="stageDocumentTitle">Chú Lăng Nghiêm (chu_lang_nghiem_version_2.pdf)</div>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="zen-timer-wrap">
+        <span class="timer-tag">Thời gian đọc còn lại:</span>
+        <span id="countdownTimer" class="timer-digits">02:00:00</span>
+      </div>
+      <div id="statusBadge" class="zen-badge active">
+        <span class="pulse-dot"></span>
+        <span id="statusText">Tâm Đang Định</span>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <button id="soundToggleBtn" class="zen-btn-tool" type="button" title="Bật/Tắt chuông thiền tĩnh tâm">🔔 Chuông Thiền</button>
+      <a id="externalPdfLink" class="zen-btn-tool" href="https://www.daotranglienhoa.com/wp-content/uploads/2020/11/chu_lang_nghiem_version_2.pdf" target="_blank" rel="noopener noreferrer" title="Mở link PDF gốc trực tiếp từ daotranglienhoa.com">🔗 Mở Link Gốc</a>
+    </div>
+  </header>
+
+  <!-- Floating Warning when Tab Inactive / Hidden -->
+  <div id="tabWarning" class="zen-float-warning hidden">
+    ⚠️ <strong>TÂM CHƯA ĐỊNH:</strong> Bạn vừa rời tab hoặc thu nhỏ trình duyệt. Bộ đếm ngược 2 tiếng đã tạm dừng để giữ cho việc đọc kinh được trọn vẹn. Hãy tập trung đọc tụng.
+  </div>
+
+  <!-- Floating Intent Notification if user was redirected from unauthorized action -->
+  <div id="intentNotice" class="zen-intent-floating hidden">
+    <span class="intent-icon">🛡️</span>
+    <span id="intentNoticeText" class="intent-text">
+      <strong>YÊU CẦU BẢO VỆ TỐI CAO:</strong> Bạn đang muốn thực hiện thao tác nhạy cảm (Gỡ cài đặt Extension hoặc Đổi mật khẩu). Để chuyển hóa dục vọng bộc phát, bạn cần hoàn thành trọn vẹn 2 Chặng: <strong>Chặng 1 (Đọc Chú Lăng Nghiêm 2 tiếng)</strong> ➔ <strong>Chặng 2 (Đọc Kinh Địa Tạng 2 tiếng)</strong>.
+    </span>
+    <button id="closeIntentBtn" class="close-intent-btn" type="button" title="Đóng thông báo">✕</button>
+  </div>
+
+  <!-- Fullscreen PDF Viewer Viewport -->
+  <main class="pdf-container">
+    <iframe id="pdfFrame" src="chu_lang_nghiem_version_2.pdf#toolbar=1&navpanes=0" class="pdf-frame" title="Trình xem PDF Kinh"></iframe>
+  </main>
+
+  <!-- Modal: Transition from Stage 1 to Stage 2 -->
+  <div id="stageTransitionModal" class="zen-modal-overlay hidden">
+    <div class="zen-modal-card">
+      <div class="modal-lotus">🪷</div>
+      <div class="modal-badge">HOÀN TẤT CHẶNG 1</div>
+      <h2 class="modal-title">LÀNH THAY! HOÀN THÀNH 2 TIẾNG CHÚ LĂNG NGHIÊM</h2>
+      <p class="modal-desc">
+        Bạn đã hoàn tất trọn vẹn <strong>2 tiếng đọc Chú Lăng Nghiêm</strong> với tâm thanh tịnh, dập tắt lửa dục vọng và ma chướng.
+        Giờ đây, hãy tiếp tục bước sang <strong>Chặng 2: Đọc Kinh Địa Tạng Bổn Nguyện (2 tiếng)</strong> để vun bồi cội phúc và định tâm vững chãi.
+      </p>
+      <button id="continueToStage2Btn" class="zen-btn-primary" type="button">
+        🌸 Bắt Đầu Chặng 2: Đọc Kinh Địa Tạng (2 Tiếng)
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal: Final Completion after Stage 2 -->
+  <div id="finalCompleteModal" class="zen-modal-overlay hidden">
+    <div class="zen-modal-card wide">
+      <div class="modal-lotus">🎉</div>
+      <div class="modal-badge success">ĐẠI VIÊN MÃN</div>
+      <h2 class="modal-title">CHÚC MỪNG BẠN ĐÃ HOÀN THÀNH CẢ 2 CHẶNG!</h2>
+      <p class="modal-desc">
+        Bạn đã hoàn thành trọn vẹn <strong>4 tiếng tu tập tĩnh tâm</strong> (2 tiếng đọc Chú Lăng Nghiêm + 2 tiếng đọc Kinh Địa Tạng). Tâm thức đã lắng dịu, dục niệm nhất thời đã được chuyển hóa thành trí tuệ thanh lương.
+      </p>
+
+      <div class="final-actions-grid">
+        <!-- Action 1: Unlock extension manager -->
+        <div class="action-card">
+          <h3>⚙️ Mở Khóa Quản Lý Extension</h3>
+          <p>Mở khóa quyền truy cập trang <code>edge://extensions</code> trong 5 phút để quản trị:</p>
+          <button id="unlockAdminBtn" class="zen-btn-primary" type="button">
+            🔓 Mở Khóa Extension Manager (5 Phút)
+          </button>
+          <div id="unlockAdminMsg" class="action-feedback-msg hidden"></div>
+        </div>
+
+        <!-- Action 2: Direct password reset -->
+        <div class="action-card">
+          <h3>🔑 Đặt Lại Mật Khẩu Quản Trị Mới</h3>
+          <p>Đặt mật khẩu mới trực tiếp mà không cần nhớ mật khẩu cũ:</p>
+          <input type="password" id="modalNewPassword" class="zen-input" placeholder="Mật khẩu mới (tối thiểu 6 ký tự)" autocomplete="new-password">
+          <input type="password" id="modalConfirmPassword" class="zen-input" placeholder="Xác nhận mật khẩu mới" autocomplete="new-password">
+          <button id="saveNewPasswordBtn" class="zen-btn-secondary" type="button">Lưu Mật Khẩu Mới</button>
+          <div id="modalPassMsg" class="action-feedback-msg hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="meditation.js"></script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+/* meditation.css - Zen Dark Theme for PDF Reader Sanctuary */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-deep: #0a0910;
+  --bg-toolbar: rgba(13, 12, 22, 0.95);
+  --border-card: rgba(212, 175, 55, 0.25);
+  --gold-primary: #d4af37;
+  --gold-glow: rgba(212, 175, 55, 0.4);
+  --gold-light: #f3e5ab;
+  --text-main: #f1f2f6;
+  --text-muted: #a4b0be;
+  --success: #2ed573;
+  --error: #ff4757;
+  --font-serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.zen-reader-mode {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ========================================================================= */
+/* Top Zen Toolbar                                                          */
+/* ========================================================================= */
+.zen-toolbar {
+  height: 60px;
+  background: var(--bg-toolbar);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  z-index: 50;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zen-lotus {
+  font-size: 26px;
+  cursor: pointer;
+  user-select: none;
+  animation: floatLotus 3s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+
+.zen-lotus:hover {
+  transform: scale(1.15);
+}
+
+@keyframes floatLotus {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.stage-info-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar-stage-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  padding: 2px 8px;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+
+.toolbar-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+
+/* Center Timer */
+.toolbar-center {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.zen-timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 6px 16px;
+}
+
+.timer-tag {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.timer-digits {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold-primary);
+  text-shadow: 0 0 10px var(--gold-glow);
+  letter-spacing: 1.5px;
+}
+
+.zen-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  background: rgba(46, 213, 115, 0.15);
+  border: 1px solid rgba(46, 213, 115, 0.3);
+  color: #2ed573;
+}
+
+.zen-badge.paused {
+  background: rgba(255, 71, 87, 0.15);
+  border-color: rgba(255, 71, 87, 0.4);
+  color: #ff4757;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #2ed573;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #2ed573;
+  animation: blink 1.5s infinite;
+}
+
+.zen-badge.paused .pulse-dot {
+  background: #ff4757;
+  box-shadow: 0 0 8px #ff4757;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Right Tools */
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zen-btn-tool {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-main);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.zen-btn-tool:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-primary);
+  color: var(--gold-light);
+}
+
+/* ========================================================================= */
+/* PDF Viewer Frame                                                         */
+/* ========================================================================= */
+.pdf-container {
+  flex: 1;
+  width: 100%;
+  height: calc(100vh - 60px);
+  position: relative;
+  background: #1e1e24;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ========================================================================= */
+/* Floating Notifications                                                    */
+/* ========================================================================= */
+.zen-float-warning {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: rgba(220, 38, 38, 0.95);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: slideDown 0.3s ease;
+}
+
+.zen-intent-floating {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: 680px;
+  width: 90%;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #fecaca;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.3s ease;
+}
+
+.intent-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.intent-text {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.close-intent-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.close-intent-btn:hover {
+  color: #fff;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ========================================================================= */
+/* Modals (Overlay Dialogs)                                                  */
+/* ========================================================================= */
+.zen-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.zen-modal-card {
+  background: linear-gradient(135deg, #181628 0%, #0d0b17 100%);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 35px 30px;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.zen-modal-card.wide {
+  max-width: 760px;
+}
+
+.modal-lotus {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.modal-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.modal-badge.success {
+  background: rgba(46, 213, 115, 0.2);
+  border-color: rgba(46, 213, 115, 0.4);
+  color: #2ed573;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.modal-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+}
+
+.zen-btn-primary {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #d4af37, #aa820a);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+}
+
+.zen-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+}
+
+/* Final Actions Grid */
+.final-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: left;
+  margin-top: 15px;
+}
+
+.action-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.action-card h3 {
+  font-size: 15px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.action-card p {
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.zen-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13.5px;
+  outline: none;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+
+.zen-input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.3);
+}
+
+.zen-btn-secondary {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.zen-btn-secondary:hover {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.action-feedback-msg {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.action-feedback-msg.success {
+  background: rgba(46, 213, 115, 0.15);
+  border: 1px solid rgba(46, 213, 115, 0.35);
+  color: #2ed573;
+}
+
+.action-feedback-msg.error {
+  background: rgba(255, 71, 87, 0.15);
+  border: 1px solid rgba(255, 71, 87, 0.35);
+  color: #ff4757;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .toolbar-title {
+    display: none;
+  }
+  .timer-tag {
+    display: none;
+  }
+  .final-actions-grid {
+    grid-template-columns: 1fr;
+  }
+  .zen-toolbar {
+    padding: 0 12px;
+  }
+}

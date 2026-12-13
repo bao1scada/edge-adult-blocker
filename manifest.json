@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "PureWeb - Adult Content Blocker & SafeSearch",
+  "version": "1.1.0",
+  "description": "Multi-layered adult content filter, strict SafeSearch enforcer, and mindful digital well-being extension.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "🛡️ PureWeb - Adult Blocker & SafeSearch",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_start",
+      "js": ["content.js"]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_domains",
+        "enabled": true,
+        "path": "rules.json"
+      },
+      {
+        "id": "ruleset_keywords",
+        "enabled": true,
+        "path": "keyword_rules.json"
+      },
+      {
+        "id": "ruleset_safesearch",
+        "enabled": true,
+        "path": "safesearch_rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.css",
+        "blocked.js",
+        "chu_lang_nghiem_version_2.pdf",
+        "kinh_dia_tang.pdf"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

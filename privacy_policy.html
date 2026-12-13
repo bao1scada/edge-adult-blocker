@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - PureWeb Adult Content Blocker &amp; SafeSearch</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      color: #1e293b;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #f8fafc;
+    }
+    .card {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    h1 {
+      font-size: 26px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+    h2 {
+      font-size: 18px;
+      color: #334155;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+    p, li {
+      font-size: 15px;
+      color: #475569;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">100% Privacy-Focused</span>
+    <h1>Privacy Policy</h1>
+    <div class="subtitle">Last updated: November 8, 2026 &bull; PureWeb - Adult Content Blocker &amp; SafeSearch</div>
+
+    <p>
+      Your privacy is our utmost priority. <strong>PureWeb - Adult Content Blocker &amp; SafeSearch</strong> is designed to protect users and families from inappropriate content without ever collecting, monitoring, or transmitting any personal data.
+    </p>
+
+    <h2>1. Data Collection and Usage</h2>
+    <p>
+      PureWeb <strong>DOES NOT</strong> collect, store, sell, or transmit any user data, personal information, browsing history, search queries, or analytics.
+    </p>
+    <ul>
+      <li><strong>No Personal Identifiable Information (PII):</strong> We do not ask for or collect names, emails, IP addresses, or device IDs.</li>
+      <li><strong>No Browsing Telemetry:</strong> Websites you visit are never logged, tracked, or sent to external servers.</li>
+      <li><strong>No Analytics or Ads:</strong> There are no third-party tracking scripts, trackers, or advertisements inside the extension.</li>
+    </ul>
+
+    <h2>2. How Permissions Are Used</h2>
+    <ul>
+      <li><code>declarativeNetRequest</code> &amp; <code>declarativeNetRequestWithHostAccess</code>: Used strictly to match URLs against local blocklists and apply SafeSearch query parameter transformations locally on your device without inspecting traffic.</li>
+      <li><code>storage</code>: Used solely to store your custom blocked domain preferences, SHA-256 hashed admin password, and local meditation progress on your local browser profile. This data never leaves your computer.</li>
+      <li><code>tabs</code>: Used to redirect navigated tabs to the local blocked warning page or meditation reading interface.</li>
+      <li><code>&lt;all_urls&gt;</code>: Required to inspect HTML meta tags (e.g., <code>rating="adult"</code>) at document load time to prevent adult content leakage.</li>
+    </ul>
+
+    <h2>3. Third-Party Services</h2>
+    <p>
+      All content blocking decisions happen 100% client-side within your browser using Chromium's declarative engine. No external analytics, logging APIs, or data brokers are engaged.
+    </p>
+
+    <h2>4. Children's Privacy</h2>
+    <p>
+      PureWeb is built to create a safe digital environment for all users, including children. We do not collect any information from children or any other users.
+    </p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>
+      Any updates to this privacy policy will be posted on this page with a revised date.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      If you have questions about this privacy policy, please open an issue on our official repository or contact the extension maintainer.
+    </p>
+  </div>
+</body>
+</html>

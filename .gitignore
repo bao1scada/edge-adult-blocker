@@ -1,0 +1,17 @@
+# Browser generated ruleset cache
+_metadata/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+
+# Backup and temporary files
+*.bak
+*.orig
+*.tmp
+
+# Packaged archives and reference PDFs
+*.zip
+*.pdf
+
+.env
